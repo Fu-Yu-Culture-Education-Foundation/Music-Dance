@@ -3469,6 +3469,30 @@ function toggleIntroPlay() {
 }
 $('btnIntro').onclick = openIntro;
 $('btnCast').onclick = () => show('scrCast');
+
+/* 手機紙門：直書名單若超出紙面（壓到左邊木框），整欄等比例縮小，靠右對齊 */
+(function(){
+  function fitCast(){
+    var g=document.querySelector('.cast-grid.byobu'); if(!g) return;
+    var lists=g.querySelectorAll('.cast-list');
+    lists.forEach(function(l){l.style.transform='';});
+    if(!g.offsetParent||!/fusuma/.test(getComputedStyle(g).backgroundImage)) return;
+    var gr=g.getBoundingClientRect(), lim=gr.left+gr.width*0.14;
+    lists.forEach(function(l){
+      if(!l.offsetParent||!/^vertical/.test(getComputedStyle(l).writingMode)) return;
+      var r=l.getBoundingClientRect(), minL=Infinity;
+      l.querySelectorAll('dt,dd').forEach(function(e){var x=e.getBoundingClientRect().left; if(x<minL) minL=x;});
+      if(minL<lim && r.right>minL){var k=Math.max(.7,(r.right-lim)/(r.right-minL));
+        l.style.transformOrigin='right top'; l.style.transform='scale('+k.toFixed(3)+')';}
+    });
+  }
+  window.__fitCast=fitCast;
+  var b=document.getElementById('btnCast');
+  if(b) b.addEventListener('click',function(){setTimeout(fitCast,60);setTimeout(fitCast,500);});
+  addEventListener('resize',function(){setTimeout(fitCast,120);});
+  try{new MutationObserver(function(){setTimeout(fitCast,80);}).observe(document.documentElement,{attributes:true,attributeFilter:['class']});}catch(e){}
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(function(){setTimeout(fitCast,50);});
+})();
 /* 演出人員頁底圖預先下載並解碼，點按鈕時立即顯示 */
 const CAST_KEEP = [];
 let castPre = false;
