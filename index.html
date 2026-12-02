@@ -171,14 +171,14 @@ canvas{display:block;width:100%;height:100%}
 #scrTitle .row{flex-wrap:nowrap;gap:1.6cqw}
 /* 材質：漆木札（導覽與遊戲）、舊和紙（場次）、朱印（立即購票）、戰帖（邀您觀戰） */
 .btn.letter{background:none;border-style:solid;border-radius:0;transition:filter .15s,transform .15s;display:inline-flex;align-items:center;justify-content:center;
-  border-width:6px 12px 6px 24px;border-image:url(ui/letter.webp) 40 110 40 170 fill / 6px 12px 6px 24px;color:#2b1a10;text-shadow:none;font-weight:700}
+  border-width:6px 12px 6px 24px;border-image:url(letter.webp) 40 110 40 170 fill / 6px 12px 6px 24px;color:#2b1a10;text-shadow:none;font-weight:700}
 .btn.letter:hover,.btn.letter:focus-visible{background:none;filter:brightness(1.12);transform:translateY(-2px)}
 .btn.plaque,.btn.washi,.btn.seal-btn{background:none;border-style:solid;border-radius:0;transition:filter .15s,transform .15s;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
-.btn.plaque{border-width:8px 11px 8px 20px;border-image:url(ui/plaque.webp) 42 70 42 104 fill / 8px 11px 8px 20px;color:#f1e3c4;text-shadow:0 1px 0 #000}
+.btn.plaque{border-width:8px 11px 8px 20px;border-image:url(plaque.webp) 42 70 42 104 fill / 8px 11px 8px 20px;color:#f1e3c4;text-shadow:0 1px 0 #000}
 .hub-row .btn.plaque{font-size:clamp(10px,1.6cqw,17px);font-weight:900;letter-spacing:.06em;color:#f6ead0;text-shadow:0 1px 0 #000,0 0 .4em rgba(0,0,0,.6)}
-.btn.washi{border-width:6px 14px 6px 14px;border-image:url(ui/washi.webp) 30 150 30 150 fill / 6px 14px 6px 14px;color:#2b1a10;text-shadow:none}
+.btn.washi{border-width:6px 14px 6px 14px;border-image:url(washi.webp) 30 150 30 150 fill / 6px 14px 6px 14px;color:#2b1a10;text-shadow:none}
 .btn.washi em{color:#a3241c!important}
-.btn.seal-btn{border-width:5px 40px 5px 8px;border-image:url(ui/vermilion.webp) 20 200 20 30 fill / 5px 40px 5px 8px;color:#ffe9c2;font-weight:900;letter-spacing:.25em;text-shadow:0 1px 0 rgba(0,0,0,.5)}
+.btn.seal-btn{border-width:5px 40px 5px 8px;border-image:url(vermilion.webp) 20 200 20 30 fill / 5px 40px 5px 8px;color:#ffe9c2;font-weight:900;letter-spacing:.25em;text-shadow:0 1px 0 rgba(0,0,0,.5)}
 .btn.plaque:hover,.btn.plaque:focus-visible,.btn.washi:hover,.btn.washi:focus-visible,.btn.seal-btn:hover,.btn.seal-btn:focus-visible{background:none;filter:brightness(1.22) saturate(1.05);transform:translateY(-2px)}
 .btn.washi:hover em,.btn.washi:focus-visible em{color:#a3241c}
 .hub-ticket .hub-h{align-self:end}
@@ -370,9 +370,9 @@ body.intro-open .candle{display:flex}
 .hub{position:relative}
 .cat-walker-layer{position:absolute;left:0;right:0;top:-6cqw;bottom:0;overflow:hidden;pointer-events:none;z-index:2}
 .cat-walker{--cw:7.4cqw;--ch:calc(var(--cw) * 56 / 88);--walk:9s;--lw:60cqw;position:absolute;left:0;top:0;width:var(--cw);height:var(--ch);
-  background:url(cat/cat-walk-right.png) no-repeat 0 0/calc(var(--cw) * 14) var(--ch);opacity:0;will-change:transform,opacity,background-position;filter:brightness(1.7) drop-shadow(0 0 .5cqw rgba(255,190,120,.35))}
-.cat-walker.is-walking-right{background-image:url(cat/cat-walk-right.png);animation:cat-steps .84s steps(14) infinite,cat-cross-right var(--walk) linear forwards}
-.cat-walker.is-walking-left{background-image:url(cat/cat-walk-left.png);animation:cat-steps .84s steps(14) infinite,cat-cross-left var(--walk) linear forwards}
+  background:url(cat-walk-right.png) no-repeat 0 0/calc(var(--cw) * 14) var(--ch);opacity:0;will-change:transform,opacity,background-position;filter:brightness(1.7) drop-shadow(0 0 .5cqw rgba(255,190,120,.35))}
+.cat-walker.is-walking-right{background-image:url(cat-walk-right.png);animation:cat-steps .84s steps(14) infinite,cat-cross-right var(--walk) linear forwards}
+.cat-walker.is-walking-left{background-image:url(cat-walk-left.png);animation:cat-steps .84s steps(14) infinite,cat-cross-left var(--walk) linear forwards}
 @keyframes cat-steps{from{background-position-x:0}to{background-position-x:calc(var(--cw) * -14)}}
 @keyframes cat-cross-right{0%{opacity:0;transform:translateX(calc(var(--cw) * -1))}6%,94%{opacity:1}100%{opacity:0;transform:translateX(calc(var(--lw) + var(--cw)))}}
 @keyframes cat-cross-left{0%{opacity:0;transform:translateX(calc(var(--lw) + var(--cw)))}6%,94%{opacity:1}100%{opacity:0;transform:translateX(calc(var(--cw) * -1))}}
@@ -629,7 +629,7 @@ html.lang-en #scrTitle .tagline{font-family:"Kaushan Script",cursive;letter-spac
 }
 /* 全文：古和紙長卷（撕邊＋水墨雲） */
 .ft-paper{--pw:min(760px,calc(100vw - 32px));background:none;box-shadow:none;border-radius:0;border-style:solid;border-width:0;
-  border-image:url(ui/paper_long.webp) 84 0 334 0 fill / calc(var(--pw) * 84 / 2128) 0 calc(var(--pw) * 334 / 2128) 0 / 0 stretch round;
+  border-image:url(paper_long.webp) 84 0 334 0 fill / calc(var(--pw) * 84 / 2128) 0 calc(var(--pw) * 334 / 2128) 0 / 0 stretch round;
   filter:drop-shadow(0 18px 36px rgba(0,0,0,.65));
   padding-top:max(44px,calc(var(--pw) * 70 / 2128 + 26px));padding-bottom:calc(var(--pw) * 300 / 2128 + 20px)}
 
@@ -724,7 +724,7 @@ body.on-title:not(.intro-open):not(.cat-open) .cat-host{display:flex}
   box-shadow:0 6px 22px rgba(0,0,0,.45);transition:transform .15s,border-color .15s,background .15s}
 .cat-btn:hover,.cat-btn:focus-visible{transform:translateY(-2px);border-color:var(--amber);background:rgba(40,24,14,.75);outline:none}
 .cat-btn:focus-visible{box-shadow:0 0 0 2px var(--amber),0 6px 22px rgba(0,0,0,.45)}
-.cat-spr{--cw:96px;display:block;width:var(--cw);height:calc(var(--cw) * 56 / 88);background:url(cat/cat-walk-left.png) no-repeat 0 0/calc(var(--cw) * 14) 100%;
+.cat-spr{--cw:96px;display:block;width:var(--cw);height:calc(var(--cw) * 56 / 88);background:url(cat-walk-left.png) no-repeat 0 0/calc(var(--cw) * 14) 100%;
   filter:brightness(1.7) drop-shadow(0 0 6px rgba(255,190,120,.35));animation:cat-breathe 3.2s ease-in-out infinite;transform-origin:50% 100%}
 .cat-host.talk .cat-spr{animation:cat-steps .84s steps(14) 1,cat-hop .35s ease-out 2}
 @keyframes cat-breathe{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.035)}}
@@ -736,7 +736,7 @@ body.on-title:not(.intro-open):not(.cat-open) .cat-host{display:flex}
 .cat-bubble.show,.cat-btn:hover~.cat-bubble{opacity:1;transform:none}
 .cat-box{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:16px;background:rgba(10,6,4,.6);overflow-y:auto}
 .cat-paper{--pw:min(460px,calc(100vw - 32px));position:relative;width:var(--pw);box-sizing:border-box;color:#2b1a10;border-style:solid;border-width:0;
-  border-image:url(ui/paper_long.webp) 84 0 334 0 fill / calc(var(--pw) * 84 / 2128) 0 calc(var(--pw) * 334 / 2128) 0 / 0 stretch round;
+  border-image:url(paper_long.webp) 84 0 334 0 fill / calc(var(--pw) * 84 / 2128) 0 calc(var(--pw) * 334 / 2128) 0 / 0 stretch round;
   filter:drop-shadow(0 18px 36px rgba(0,0,0,.6));padding:calc(var(--pw) * 70 / 2128 + 18px) 26px calc(var(--pw) * 300 / 2128 + 6px);animation:cat-pop .28s ease-out}
 @keyframes cat-pop{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:none}}
 .cat-x{position:absolute;top:calc(var(--pw) * 70 / 2128 + 6px);right:14px;width:32px;height:32px;border:0;border-radius:50%;background:rgba(43,26,16,.08);color:#2b1a10;font-size:20px;line-height:1;cursor:pointer}
@@ -988,18 +988,18 @@ html.lang-ja body .cast-grid.byobu .staff2 .pr{column-gap:.9em!important}
   html body .cast-grid.byobu{box-sizing:border-box;--byoA:2.2;--byoW:min(96cqw,calc((100vh - 245px)*var(--byoA)));--byoHt:calc(var(--byoW) / var(--byoA));
     width:var(--byoW)!important;max-width:100%;height:var(--byoHt);
     background:none!important;padding:0!important;gap:0!important;grid-template-columns:var(--byoC,1fr 2fr 1.1fr)!important;filter:drop-shadow(0 10px 20px rgba(0,0,0,.5))}
-  html body .cast-grid.byobu .cast-col{border:0!important;align-content:start;background:url(ui/byobu2_M.webp) center/100% 100% no-repeat;
+  html body .cast-grid.byobu .cast-col{border:0!important;align-content:start;background:url(byobu2_M.webp) center/100% 100% no-repeat;
     padding:calc(var(--byoHt) * .125) 1.6cqw calc(var(--byoHt) * .1)!important}
   html body .cast-grid.byobu .cast-list .pr{margin-bottom:.24em!important;line-height:1.38!important}
   html body .cast-grid.byobu .staff2 .cast-sub{display:block!important;margin:-.15em 0 0!important;line-height:1.15!important}
-  html body .cast-grid.byobu .cast-col:first-child{background-image:url(ui/byobu2_L.webp);padding:calc(var(--byoHt) * .135) 1.2cqw calc(var(--byoHt) * .11) calc(11% + 1.2cqw)!important}
-  html body .cast-grid.byobu .cast-col:last-child{background-image:url(ui/byobu2_R.webp);padding:calc(var(--byoHt) * .135) calc(11% + 1cqw) calc(var(--byoHt) * .11) 1.4cqw!important}
+  html body .cast-grid.byobu .cast-col:first-child{background-image:url(byobu2_L.webp);padding:calc(var(--byoHt) * .135) 1.2cqw calc(var(--byoHt) * .11) calc(11% + 1.2cqw)!important}
+  html body .cast-grid.byobu .cast-col:last-child{background-image:url(byobu2_R.webp);padding:calc(var(--byoHt) * .135) calc(11% + 1cqw) calc(var(--byoHt) * .11) 1.4cqw!important}
   /* 屏風下的榻榻米地板 */
   #scrCast>.btn{position:relative;z-index:3}
   html body .cast-grid.byobu{position:relative}
   html body .cast-grid.byobu::before{content:"";position:absolute;z-index:-1;pointer-events:none;
     left:-2%;right:-2%;top:calc(100% - var(--byoHt) * .08);height:min(calc(var(--byoHt) * .2),110px);
-    background:url(ui/tatami.svg) center/100% 100% no-repeat;
+    background:url(tatami.svg) center/100% 100% no-repeat;
     -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 6%,#000 94%,transparent 100%),linear-gradient(180deg,#000 50%,transparent 100%);-webkit-mask-composite:source-in;
     mask-image:linear-gradient(90deg,transparent 0,#000 6%,#000 94%,transparent 100%),linear-gradient(180deg,#000 50%,transparent 100%);mask-composite:intersect}
   html.lang-en body .cast-grid.byobu{--byoC:.66fr 1.85fr 1.38fr}
@@ -1013,7 +1013,7 @@ html.lang-ja body .cast-grid.byobu .staff2 .pr{column-gap:.9em!important}
   html.lang-en body .cast-grid.byobu .staff2 dt{line-height:1.1!important}
 }
 @media (max-width:600px) and (orientation:portrait){
-  html body .cast-grid.byobu{background:url(ui/byobu2_panel.webp) center/100% 100% no-repeat!important;border:0!important;border-radius:1px!important;
+  html body .cast-grid.byobu{background:url(byobu2_panel.webp) center/100% 100% no-repeat!important;border:0!important;border-radius:1px!important;
     box-shadow:0 0 0 1px rgba(0,0,0,.5),0 0 0 6px #1e130b,0 0 0 7px rgba(150,110,50,.45),0 8px 20px 6px rgba(0,0,0,.5)}
   html body .cast-grid.byobu .cast-col+.cast-col{border-top-color:rgba(70,44,16,.34)!important}
   html body .cast-grid.byobu .cast-list .pr,html body .cast-grid.byobu .cast-list .pr.lead{margin-bottom:2px!important}
@@ -1029,11 +1029,11 @@ html.lang-en .band-list .pr{grid-template-columns:8.6em 1fr}
   html:not(.lang-en) body .cast-grid.byobu{--byoC:1.08fr 1.84fr 1.08fr}
   html:not(.lang-en) body .cast-grid.byobu .cast-col{display:flex!important;flex-direction:row-reverse;align-items:stretch;justify-content:flex-start;gap:.9em;grid-row:1}
   html:not(.lang-en) body .cast-grid.byobu .cast-col>*{writing-mode:vertical-rl;text-orientation:mixed;margin:0!important}
-  html:not(.lang-en) body .cast-grid.byobu .cast-col:nth-child(1){grid-column:3;background-image:url(ui/byobu2_R.webp);
+  html:not(.lang-en) body .cast-grid.byobu .cast-col:nth-child(1){grid-column:3;background-image:url(byobu2_R.webp);
     padding:calc(var(--byoHt) * .14) calc(11% + 1.3cqw) calc(var(--byoHt) * .11) 1.2cqw!important}
-  html:not(.lang-en) body .cast-grid.byobu .cast-col:nth-child(2){grid-column:2;background-image:url(ui/byobu2_M.webp);
+  html:not(.lang-en) body .cast-grid.byobu .cast-col:nth-child(2){grid-column:2;background-image:url(byobu2_M.webp);
     padding:calc(var(--byoHt) * .13) 2.2cqw calc(var(--byoHt) * .1)!important}
-  html:not(.lang-en) body .cast-grid.byobu .cast-col:nth-child(3){grid-column:1;background-image:url(ui/byobu2_L.webp);
+  html:not(.lang-en) body .cast-grid.byobu .cast-col:nth-child(3){grid-column:1;background-image:url(byobu2_L.webp);
     padding:calc(var(--byoHt) * .14) 1.2cqw calc(var(--byoHt) * .11) calc(11% + 1.2cqw)!important}
   /* 標題 */
   html:not(.lang-en) body .cast-grid.byobu .cast-role{font-size:clamp(11px,1.25cqw,15px)!important;letter-spacing:.3em}
@@ -1076,7 +1076,7 @@ html.lang-en .band-list .pr{grid-template-columns:8.6em 1fr}
 
 /* ===== 試看：手機直放用紙門（襖）底圖；中日文直書，英文橫式 ===== */
 @media (max-width:600px) and (orientation:portrait){
-  html body .cast-grid.byobu{background:url(ui/fusuma.webp) center/100% 100% no-repeat!important;
+  html body .cast-grid.byobu{background:url(fusuma.webp) center/100% 100% no-repeat!important;
     box-shadow:0 8px 20px rgba(0,0,0,.55)!important;border-radius:0!important}
   /* 英文：同樣的紙門比例，橫式文字，字依門寬縮放 */
   html.lang-en body .cast-grid.byobu{--fw:min(calc(100vw - 20px),calc((100svh - 170px) * .6));
@@ -1140,8 +1140,8 @@ html.lang-en .band-list .pr{grid-template-columns:8.6em 1fr}
     width:calc(var(--fw) * 1.1)!important;
     background:
       linear-gradient(90deg,rgba(0,0,0,.45),rgba(0,0,0,0)) calc(var(--fw) * .1) 0/7px 100% no-repeat,
-      url(ui/fusuma.webp) right top/var(--fw) 100% no-repeat,
-      url(ui/fusuma_side.webp) left top/calc(var(--fw) * .1146 + 4px) 100% no-repeat!important}
+      url(fusuma.webp) right top/var(--fw) 100% no-repeat,
+      url(fusuma_side.webp) left top/calc(var(--fw) * .1146 + 4px) 100% no-repeat!important}
   html:not(.lang-en) body .cast-grid.byobu{padding-left:calc(var(--fw) * .155)!important}
   html.lang-en body .cast-grid.byobu{padding-left:calc(var(--fw) * .165)!important}
   html:not(.lang-en) body .cast-grid.byobu .cast-list{font-size:calc(var(--fw) * .0335)!important}
@@ -1165,12 +1165,12 @@ html.lang-en .band-list .pr{grid-template-columns:8.6em 1fr}
       linear-gradient(180deg,#22160b 0%,#3a2614 40%,#5a3d22 100%) left top/calc(100% - 11px) 10px no-repeat,
       linear-gradient(180deg,#5a3d22 0%,#3a2614 60%,#22160b 100%) left bottom/calc(100% - 11px) 9px no-repeat,
       linear-gradient(90deg,rgba(0,0,0,0),rgba(0,0,0,.35)) left calc(50vw - var(--fw) * .45 - 8px) top 10px/8px calc(100% - 19px) no-repeat,
-      url(ui/fusuma_side.webp) left 0 top 10px/calc(50vw - var(--fw) * .45) calc(100% - 19px) no-repeat;
+      url(fusuma_side.webp) left 0 top 10px/calc(50vw - var(--fw) * .45) calc(100% - 19px) no-repeat;
     filter:drop-shadow(0 2px 3px rgba(0,0,0,.5))}
   /* 榻榻米：從門下一路鋪到畫面最下方 */
   html body .cast-grid.byobu::before{content:"";position:absolute;z-index:-1;pointer-events:none;
     left:calc(50% - 50vw);width:100vw;top:calc(100% + 4px);height:calc(100svh);
-    background:url(ui/tatami_room.svg) top center/100% 260px no-repeat,linear-gradient(#b5a865,#b5a865);}
+    background:url(tatami_room.svg) top center/100% 260px no-repeat,linear-gradient(#b5a865,#b5a865);}
   #scrCast{overflow:visible!important}
   /* 房間的牆：土牆（聚樂壁）色調，取代海景，營造室內感 */
   body:not(.in-game):not(.intro-open) .overlay:has(#scrCast:not([hidden])){
@@ -1250,7 +1250,7 @@ html.lang-ja #scrResult .res-invite{font-family:"Klee One",serif;letter-spacing:
 }
 body:has(#scrResult:not([hidden])) #btnTPause,body:has(#scrResult:not([hidden])) .tpad,body:has(#scrResult:not([hidden])) .tbtn{visibility:hidden!important}
 /* 貓總管：後腿旁的「點我」手勢 */
-.cat-tap{position:absolute;right:-8px;bottom:2px;width:32px;height:29px;background:url(ui/tap.png) center/contain no-repeat;pointer-events:none;
+.cat-tap{position:absolute;right:-8px;bottom:2px;width:32px;height:29px;background:url(tap.png) center/contain no-repeat;pointer-events:none;
   filter:drop-shadow(0 1px 3px rgba(0,0,0,.7));opacity:.92;animation:cat-tap 2.2s ease-in-out infinite;transform-origin:30% 30%}
 @keyframes cat-tap{0%,60%,100%{transform:translate(0,0) scale(1)}70%{transform:translate(-3px,-3px) scale(.88)}80%{transform:translate(0,0) scale(1)}}
 @media (max-width:600px){.cat-tap{width:24px;height:22px;right:-6px}}
@@ -1312,13 +1312,13 @@ html.lang-en #introGate .hint{letter-spacing:.14em;font-family:"Cormorant Garamo
 <div id="introFlash"></div>
 <div id="introVid" aria-label="開場影片">
   <div id="introBar"><i></i></div>
-  <div id="introCredit"><span class="pk">立會</span><span class="pn">財團法人臺北市富瑜文教基金會</span><span class="sp"><span class="pk">後援</span><img class="jtea" src="ui/jtea_logo.webp" alt="公益財團法人日本台灣交流協會"></span></div>
+  <div id="introCredit"><span class="pk">立會</span><span class="pn">財團法人臺北市富瑜文教基金會</span><span class="sp"><span class="pk">後援</span><img class="jtea" src="jtea_logo.webp" alt="公益財團法人日本台灣交流協會"></span></div>
 </div>
 <script>
 (function(){
-  /* ── 開場素材：之後換正式影片，只要把這裡改成 'ui/intro.mp4'（播放時間會自動照影片長度）── */
+  /* ── 開場素材：之後換正式影片，只要把這裡改成 'intro.mp4'（播放時間會自動照影片長度）── */
   /* 11/20：先顯示戰帖卷軸與手指，觀眾點一下後才播放有音樂的影片（電腦、手機相同） */
-  var SRC='ui/intro_snd.mp4', GIF_LOOP=8050, GIF_TIMES=1;
+  var SRC='intro_snd.mp4', GIF_LOOP=8050, GIF_TIMES=1;
   var box=document.getElementById('introVid'),dim=document.getElementById('introDim'),flash=document.getElementById('introFlash'),
       bar=document.querySelector('#introBar i'),done=false,DUR=GIF_LOOP*GIF_TIMES,T0=0,endTimer=0;
   var seen=false;try{seen=sessionStorage.getItem('lewu_intro')==='1';sessionStorage.setItem('lewu_intro','1');}catch(e){}
@@ -1326,10 +1326,10 @@ html.lang-en #introGate .hint{letter-spacing:.14em;font-family:"Cormorant Garamo
   document.body.classList.add('intro-on');
   var isVid=/\.(mp4|webm|mov)$/i.test(SRC),v=document.createElement(isVid?'video':'img');
   v.className='ivm';v.id='introVideo';
-  if(isVid){v.muted=false;v.playsInline=true;v.autoplay=false;v.preload='metadata';v.poster='ui/intro_poster.jpg';v.disablePictureInPicture=true;v.setAttribute('disableremoteplayback','');v.setAttribute('playsinline','');}else v.alt='';
+  if(isVid){v.muted=false;v.playsInline=true;v.autoplay=false;v.preload='metadata';v.poster='intro_poster.jpg';v.disablePictureInPicture=true;v.setAttribute('disableremoteplayback','');v.setAttribute('playsinline','');}else v.alt='';
   v.src=SRC;box.insertBefore(v,box.firstChild);
   try{var q=new URLSearchParams(location.search).get('lang')||localStorage.getItem('lewu_lang')||'';
-    var cr=document.getElementById('introCredit');if(q==='en'){cr.className='en';cr.innerHTML='<span class="pk">Presented by</span><span class="pn">Fu Yu Culture &amp; Education Foundation</span><span class="sp"><span class="pk">Supported by</span><img class="jtea" src="ui/jtea_logo.webp" alt="Japan-Taiwan Exchange Association"></span>';}else if(q==='ja'){cr.className='ja';cr.innerHTML='<span class="pk">立会</span><span class="pn">財団法人台北市富瑜文教基金会</span><span class="sp"><span class="pk">後援</span><img class="jtea" src="ui/jtea_logo.webp" alt="公益財団法人日本台湾交流協会"></span>';}
+    var cr=document.getElementById('introCredit');if(q==='en'){cr.className='en';cr.innerHTML='<span class="pk">Presented by</span><span class="pn">Fu Yu Culture &amp; Education Foundation</span><span class="sp"><span class="pk">Supported by</span><img class="jtea" src="jtea_logo.webp" alt="Japan-Taiwan Exchange Association"></span>';}else if(q==='ja'){cr.className='ja';cr.innerHTML='<span class="pk">立会</span><span class="pn">財団法人台北市富瑜文教基金会</span><span class="sp"><span class="pk">後援</span><img class="jtea" src="jtea_logo.webp" alt="公益財団法人日本台湾交流協会"></span>';}
 }catch(e){}
   function place(){var hub=document.querySelector('#scrTitle .hub')||document.querySelector('.hub'),h=document.querySelector('header'),t=0,l=0,r=0,W=innerWidth,H=innerHeight;
     if(hub&&hub.getBoundingClientRect().height){var R=hub.getBoundingClientRect();t=R.top;if(R.width<W*.9){l=R.left;r=W-R.right;}}else if(h)t=h.getBoundingClientRect().bottom;
@@ -1372,22 +1372,22 @@ html.lang-en #introGate .hint{letter-spacing:.14em;font-family:"Cormorant Garamo
   var gate=document.createElement('div');gate.id='introGate';
   var hint={zh:'點擊拆開戰帖',en:'Tap to unseal the challenge',ja:'タップして果たし状を開封'};
   var lg='zh';try{lg=new URLSearchParams(location.search).get('lang')||localStorage.getItem('lewu_lang')||'zh';}catch(e){}
-  gate.innerHTML='<div class="scroll-wrap"><img class="scr" src="ui/letter4_0.webp" alt=""><img class="hi" src="ui/letter3_hi.webp" alt=""><img class="tap" src="ui/tap.png" alt=""></div><div class="hint">'+(hint[lg]||hint.zh)+'</div>';
+  gate.innerHTML='<div class="scroll-wrap"><img class="scr" src="letter4_0.webp" alt=""><img class="hi" src="letter3_hi.webp" alt=""><img class="tap" src="tap.png" alt=""></div><div class="hint">'+(hint[lg]||hint.zh)+'</div>';
   box.appendChild(gate);
   /* 觀眾切換語言時，提示字與立會字樣跟著換 */
   try{new MutationObserver(function(){var L=document.documentElement.classList.contains('lang-en')?'en':document.documentElement.classList.contains('lang-ja')?'ja':'zh';
     var hn=gate.querySelector('.hint');if(hn)hn.textContent=hint[L];
-    var cr=document.getElementById('introCredit');if(cr){cr.className=L==='zh'?'':L;cr.innerHTML=L==='en'?'<span class="pk">Presented by</span><span class="pn">Fu Yu Culture &amp; Education Foundation</span><span class="sp"><span class="pk">Supported by</span><img class="jtea" src="ui/jtea_logo.webp" alt="Japan-Taiwan Exchange Association"></span>':L==='ja'?'<span class="pk">立会</span><span class="pn">財団法人台北市富瑜文教基金会</span><span class="sp"><span class="pk">後援</span><img class="jtea" src="ui/jtea_logo.webp" alt="公益財団法人日本台湾交流協会"></span>':'<span class="pk">立會</span><span class="pn">財團法人臺北市富瑜文教基金會</span><span class="sp"><span class="pk">後援</span><img class="jtea" src="ui/jtea_logo.webp" alt="公益財團法人日本台灣交流協會"></span>';}
+    var cr=document.getElementById('introCredit');if(cr){cr.className=L==='zh'?'':L;cr.innerHTML=L==='en'?'<span class="pk">Presented by</span><span class="pn">Fu Yu Culture &amp; Education Foundation</span><span class="sp"><span class="pk">Supported by</span><img class="jtea" src="jtea_logo.webp" alt="Japan-Taiwan Exchange Association"></span>':L==='ja'?'<span class="pk">立会</span><span class="pn">財団法人台北市富瑜文教基金会</span><span class="sp"><span class="pk">後援</span><img class="jtea" src="jtea_logo.webp" alt="公益財団法人日本台湾交流協会"></span>':'<span class="pk">立會</span><span class="pn">財團法人臺北市富瑜文教基金會</span><span class="sp"><span class="pk">後援</span><img class="jtea" src="jtea_logo.webp" alt="公益財團法人日本台灣交流協會"></span>';}
   }).observe(document.documentElement,{attributes:true,attributeFilter:['class']});}catch(e){}
   /* 先在背景把展開動畫下載好，點擊時就能立刻展開 */
-  var scrBlob=null;try{fetch('ui/letter4_open.webp').then(function(r){return r.ok?r.blob():null;}).then(function(b){scrBlob=b;}).catch(function(){});}catch(e){}
+  var scrBlob=null;try{fetch('letter4_open.webp').then(function(r){return r.ok?r.blob():null;}).then(function(b){scrBlob=b;}).catch(function(){});}catch(e){}
   /* 手機：影片先整檔下載成 blob 再播放（部分手機瀏覽器對分段下載的 mp4 會播不出來） */
   var vidBlob=null,vidP=null,fb=false;
   function fetchVid(){if(vidP)return vidP;try{vidP=fetch(SRC).then(function(r){return r.ok?r.blob():null;}).then(function(b){vidBlob=b;return b;}).catch(function(){return null;});}catch(e){vidP=Promise.resolve(null);}return vidP;}
   if(document.readyState==='complete')setTimeout(fetchVid,1500);else addEventListener('load',function(){setTimeout(fetchVid,1500);});
   function useBlob(){if(vidBlob&&!v.__blob){try{v.__blob=URL.createObjectURL(vidBlob);v.src=v.__blob;}catch(e){}}}
   /* 影片真的播不出來時：改用無聲的沙灘動畫圖，至少看得到畫面 */
-  function fallbackImg(){if(done||fb)return;fb=true;var im=new Image();im.className='ivm';im.alt='';im.src='ui/intro_m.webp';
+  function fallbackImg(){if(done||fb)return;fb=true;var im=new Image();im.className='ivm';im.alt='';im.src='intro_m.webp';
     im.style.cssText=v.style.cssText;v.style.display='none';box.insertBefore(im,v);
     if(!T0){DUR=8050;start();}else{clearTimeout(endTimer);endTimer=setTimeout(function(){end(true);},8050);}}
   var started=false;
@@ -1398,7 +1398,7 @@ html.lang-en #introGate .hint{letter-spacing:.14em;font-family:"Cormorant Garamo
     /* 1. 點擊後才展開戰帖（播放一次卷軸動畫） */
     var scr=gate.querySelector('.scr'),tap=gate.querySelector('.tap'),hn=gate.querySelector('.hint');
     if(tap)tap.style.display='none';if(hn)hn.style.visibility='hidden';gate.classList.add('opening');
-    scr.src=scrBlob?URL.createObjectURL(scrBlob):'ui/letter4_open.webp?'+Date.now();
+    scr.src=scrBlob?URL.createObjectURL(scrBlob):'letter4_open.webp?'+Date.now();
     /* 手機需在點擊當下先「解鎖」有聲播放 */
     /* 靜音解鎖：不會發出任何聲音；同時開始下載影片（戰帖展開的 6 秒內下載完） */
     v.preload='auto';fetchVid();useBlob();
@@ -1442,7 +1442,7 @@ html.lang-en #introGate .hint{letter-spacing:.14em;font-family:"Cormorant Garamo
 <main>
   <header>
     <div class="brand">
-      <div class="seal"><img src="title/seal_stamp.webp" alt="樂舞"></div>
+      <div class="seal"><img src="seal_stamp.webp" alt="樂舞"></div>
       <div>
         <h1>慶長十七年<small class="yr">〈1612〉</small> · 巖流島之決</h1>
         <div class="tour-wrap"><p class="tour"><b class="tour-tag">415 年後 · 2027 重現</b></p><p class="tour tour-venues">2.21 台中歌劇院<span>·</span>5.16 高雄至善廳<span>·</span>6.05 台北水源劇場<b class="tour-invite" aria-label="邀您觀戰"><span aria-hidden="true">邀</span><span aria-hidden="true">您</span><span aria-hidden="true">觀</span><span aria-hidden="true">戰</span></b></p></div>
@@ -1462,14 +1462,14 @@ html.lang-en #introGate .hint{letter-spacing:.14em;font-family:"Cormorant Garamo
   <div class="stage" id="stage">
     <canvas id="game" width="960" height="540" aria-label="巖流島決鬥遊戲畫面"></canvas>
     <div class="intro" id="intro" hidden>
-      <img class="intro-img" src="title/intro2.jpg" alt="">
+      <img class="intro-img" src="intro2.jpg" alt="">
       <canvas class="intro-fx" id="introFx" aria-hidden="true"></canvas>
       <p class="vh" id="introText">樂舞導論。以日本傳統精神為骨、西方古典音樂為脈、當代舞蹈為身，並以人工智慧影像拓展舞台視野。作品借宮本武藏、佐佐木小次郎與貓的寓言，將劍術修行化為八幕：從野性求生、規範技巧、傾聽判斷、二天一流，到削木為劍與最後寂靜。武藏掌握時間，在節奏、等待與留白中行動；小次郎掌握空間，以速度、弧線與延展回應。巖流島的相遇不只為了分勝負，而是兩種生命姿態彼此照見，共同走向空。作品提醒我們：技藝的終極不是更強，而是放下；等待不是停滯，而是判斷的力量；競爭不必消滅對手，也能成為共同成長；自由不是無所不能，而是不再被證明自己的欲望束縛。最好的劍終須放下，最好的音樂終須沉默，最好的舞蹈終須停止。當執著止息，人才能在精進與放下之間，找到真正的自由。富瑜文教基金會執行長 朱玉昌</p>
 
       <div class="fulltext" id="fullText" role="dialog" aria-modal="true" aria-labelledby="ftTitle" hidden>
         <div class="ft-paper">
           <button class="tool ft-close" id="btnFtClose" type="button">熄燭 · 返回</button>
-          <img class="ft-logo" src="title/gakubu.webp" alt="樂舞">
+          <img class="ft-logo" src="gakubu.webp" alt="樂舞">
           <p class="ft-eyebrow">製作語</p>
           <h3 id="ftTitle">《樂舞》導論</h3>
           <p class="ft-sub">一場跨越劍、音樂與空性的當代對話</p>
@@ -1503,7 +1503,7 @@ html.lang-en #introGate .hint{letter-spacing:.14em;font-family:"Cormorant Garamo
     </div>
     <div class="overlay" id="overlay">
       <div class="screen" id="scrTitle">
-        <div class="tv-wrap"><h2 class="brush"><img class="tv-h" src="title/gakubu.webp" alt="樂舞"><img class="tv-v" src="title/gakubu_v.webp" alt="" aria-hidden="true"></h2>
+        <div class="tv-wrap"><h2 class="brush"><img class="tv-h" src="gakubu.webp" alt="樂舞"><img class="tv-v" src="gakubu_v.webp" alt="" aria-hidden="true"></h2>
         <div class="tv-text"><p class="subtitle-red">貓<span>•</span>武藏<span>•</span>小次郎</p>
         <p class="tagline">以現代舞為形，古典音樂為聲，AI影像為境<br>重新演繹巖流島傳奇的音樂舞劇</p></div></div>
         <div class="hub">
@@ -1560,13 +1560,13 @@ html.lang-en #introGate .hint{letter-spacing:.14em;font-family:"Cormorant Garamo
         <p class="eyebrow">1P 選擇劍客</p>
         <div class="cards">
           <button class="card" id="pickMusashi" type="button">
-            <img class="portrait" alt="" src="sprites3/portrait_musashi.webp">
+            <img class="portrait" alt="" src="portrait_musashi.webp">
             <span class="txt"><span class="sc">二天一流</span>
             <span class="nm">宮本武藏</span>
             <span class="ds">雙刀並用，步伐快。必殺「二天斬」向前突進連斬。</span></span>
           </button>
           <button class="card" id="pickKojiro" type="button">
-            <img class="portrait" alt="" src="sprites3/portrait_kojiro.webp">
+            <img class="portrait" alt="" src="portrait_kojiro.webp">
             <span class="txt"><span class="sc">巖流 · 物干竿</span>
             <span class="nm">佐佐木小次郎</span>
             <span class="ds">三尺長刀，攻擊範圍最長。必殺「燕返」一斬一回。</span></span>
@@ -2246,13 +2246,13 @@ const LT = (cx, cy, r, py, rot, glow = 0.38, c = '255,190,120') => ({
   spd: 0.022 + hash(cx) * 0.02, ph: hash(cy) * 6, glow: glow ? { r: r * 3.2, a: glow, c, fl: 0.18, cy } : null
 });
 const STAGES = [
-  { id:'ganryu', name:'巖流島', sub:'慶長十七年四月十三日 · 黃昏', img:'stages/beach.jpg', thumb:'stages/beach_t.jpg', ground:486, P:{ gy:820, range:[330, 1270], fs:1.15 },
+  { id:'ganryu', name:'巖流島', sub:'慶長十七年四月十三日 · 黃昏', img:'beach.jpg', thumb:'beach_t.jpg', ground:486, P:{ gy:820, range:[330, 1270], fs:1.15 },
     sun:[798, 422], rim:'255,160,90', haze:'255,150,80', hazeA:0.16,
     water:[{ x0:0, x1:1600, y0:452, y1:556, amp:3 }, { x0:0, x1:1600, y0:552, y1:602, amp:7 }],
     sparkle:{ x0:740, x1:860, y0:450, y1:615, n:18 },
     glows:[{ x:798, y:422, r:250, c:'255,200,120', a:0.4, fl:0.05 }],
     amb:[{ kind:'mote', rate:0.06 }], birds:true },
-  { id:'canal', name:'河岸碼頭', sub:'運河石岸 · 午後斜陽', img:'stages/canal.jpg', thumb:'stages/canal_t.jpg', ground:372, P:{ gy:790, range:[330, 1280], fs:1.0 },
+  { id:'canal', name:'河岸碼頭', sub:'運河石岸 · 午後斜陽', img:'canal.jpg', thumb:'canal_t.jpg', ground:372, P:{ gy:790, range:[330, 1280], fs:1.0 },
     sun:[80, 80], rim:'255,195,130', haze:'255,190,120', hazeA:0.08,
     water:[{ x0:505, x1:1600, y0:560, y1:655, amp:2.5 }],
     sprites:[{ x:695, y:492, w:250, h:82, px:820, py:550, rot:0.01, bob:1.8, spd:0.03, ph:0 },
@@ -2261,12 +2261,12 @@ const STAGES = [
              { x:135, y:350, w:150, h:88, px:210, py:352, rot:0.008, spd:0.022, ph:3 }],
     sparkle:{ x0:520, x1:1580, y0:565, y1:650, n:14 },
     amb:[{ kind:'smoke', rate:0.05, x:900, y:215 }, { kind:'mote', rate:0.05 }, { kind:'leaf', rate:0.02 }] },
-  { id:'gate', name:'小倉城門', sub:'篝火初燃 · 薄暮', img:'stages/gate.jpg', thumb:'stages/gate_t.jpg', crop:true, ground:495, P:{ gy:865, range:[830, 1590], fs:1.45,
+  { id:'gate', name:'小倉城門', sub:'篝火初燃 · 薄暮', img:'gate.jpg', thumb:'gate_t.jpg', crop:true, ground:495, P:{ gy:865, range:[830, 1590], fs:1.45,
       occ:[[[645,520],[805,520],[795,585],[760,640],[738,662],[805,890],[782,898],[716,705],[652,898],[610,898],[694,662],[672,640],[650,590]]] },
     sun:[1020, 450], rim:'255,150,70', haze:'255,140,60', hazeA:0.06, ffilter:'brightness(.9)',
     fglows:[{ x:716, y:535, r:320, c:'255,150,60', a:0.45, fl:0.35 }, { x:716, y:538, r:70, c:'255,225,150', a:0.55, fl:0.4 }],
     amb:[{ kind:'flame', rate:0.9, x:716, y:552, front:true }, { kind:'ember', rate:0.22, x:716, y:540, front:true }, { kind:'mote', rate:0.03 }] },
-  { id:'street', name:'城下町', sub:'藍色薄暮 · 天守遠望', img:'stages/street.jpg', thumb:'stages/street_t.jpg', ground:488, P:{ gy:765, range:[300, 1260], fs:1.3 },
+  { id:'street', name:'城下町', sub:'藍色薄暮 · 天守遠望', img:'street.jpg', thumb:'street_t.jpg', ground:488, P:{ gy:765, range:[300, 1260], fs:1.3 },
     sun:[1200, 450], rim:'255,175,110', haze:'150,170,255', hazeA:0.05, ffilter:'brightness(.84) saturate(.95)', vig:0.6,
     water:[{ x0:1180, x1:1390, y0:662, y1:742, amp:1.4 }, { x0:0, x1:1600, y0:600, y1:900, amp:0.9 }],
     sprites:[{ x:0, y:0, w:360, h:300, px:0, py:150, rot:0.006, spd:0.016, ph:0 },
@@ -2279,7 +2279,7 @@ const STAGES = [
            { x:540, y:235, r:60, c:'255,210,150', a:0.18, fl:0.08 }],
     sparkle:{ x0:950, x1:1450, y0:620, y1:860, n:12 },
     amb:[{ kind:'leaf', rate:0.03 }, { kind:'mote', rate:0.03, c:'190,205,255' }] },
-  { id:'market', name:'魚河岸', sub:'朝市 · 和船歸港', img:'stages/market.jpg', thumb:'stages/market_t.jpg', ground:488, P:{ gy:738, range:[290, 1040], fs:1.47,
+  { id:'market', name:'魚河岸', sub:'朝市 · 和船歸港', img:'market.jpg', thumb:'market_t.jpg', ground:488, P:{ gy:738, range:[290, 1040], fs:1.47,
       occ:[[[1172,232],[1226,232],[1226,750],[1172,750]]] },
     sun:[293, 285], rim:'255,165,95', haze:'255,160,90', hazeA:0.16,
     water:[{ x0:0, x1:700, y0:418, y1:468, amp:2.2 }],
@@ -2292,7 +2292,7 @@ const STAGES = [
     rays:{ x:293, y:285, ang:0.35, len:1300, w:200, n:3, spread:0.16, c:'255,200,140', a:0.06 },
     sparkle:{ x0:180, x1:460, y0:520, y1:820, n:16 },
     amb:[{ kind:'mote', rate:0.05 }], birds:true },
-  { id:'sake', name:'酒屋', sub:'夜櫻 · 酒旗燈影', img:'stages/sake.jpg', thumb:'stages/sake_t.jpg', ground:495, P:{ gy:760, range:[380, 1180], fs:1.52,
+  { id:'sake', name:'酒屋', sub:'夜櫻 · 酒旗燈影', img:'sake.jpg', thumb:'sake_t.jpg', ground:495, P:{ gy:760, range:[380, 1180], fs:1.52,
       occ:[[[1516,552],[1600,552],[1600,790],[1516,790]]] },
     sun:[1300, 400], rim:'255,180,105', haze:'255,170,90', hazeA:0.06, ffilter:'brightness(.8)', vig:0.62,
     sprites:[LT(908, 315, 40, 243, 0.045, 0.42, '255,200,130'), LT(1510, 150, 57, 74, 0.035, 0.42, '255,200,130'),
@@ -2304,14 +2304,14 @@ const STAGES = [
     fglows:[{ x:1560, y:690, r:150, c:'255,190,110', a:0.42, fl:0.22 }],
     sparkle:{ x0:700, x1:1580, y0:660, y1:890, n:14 },
     amb:[{ kind:'petal', rate:0.1 }, { kind:'petal', rate:0.015, front:true }, { kind:'mote', rate:0.03, c:'190,205,255' }] },
-  { id:'bamboo', name:'竹林小徑', sub:'林間光 · 青苔蕨影', img:'stages/bamboo2.jpg', thumb:'stages/bamboo2_t.jpg', ground:495, P:{ gy:745, range:[330, 1260], fs:1.25 },
+  { id:'bamboo', name:'竹林小徑', sub:'林間光 · 青苔蕨影', img:'bamboo2.jpg', thumb:'bamboo2_t.jpg', ground:495, P:{ gy:745, range:[330, 1260], fs:1.25 },
     sun:[700, 0], rim:'235,240,175', haze:'235,240,175', hazeA:0.07, ffilter:'brightness(.95)',
     sprites:[{ x:0, y:0, w:640, h:240, px:320, py:0, rot:0.006, spd:0.015, ph:0 },
              { x:900, y:0, w:700, h:150, px:1250, py:0, rot:0.005, spd:0.018, ph:2 }],
     glows:[],
     rays:{ x:660, y:-80, ang:1.95, len:1100, w:150, n:5, spread:0.11, c:'255,250,200', a:0.11 },
     amb:[{ kind:'mote', rate:0.1, c:'240,250,190' }, { kind:'leaf', rate:0.06 }, { kind:'leaf', rate:0.012, front:true }] },
-  { id:'festival', name:'夜祭', sub:'例大祭 · 雨後夜市', img:'stages/festival.jpg', thumb:'stages/festival_t.jpg', ground:494, P:{ gy:765, range:[330, 1150], fs:1.5 },
+  { id:'festival', name:'夜祭', sub:'例大祭 · 雨後夜市', img:'festival.jpg', thumb:'festival_t.jpg', ground:494, P:{ gy:765, range:[330, 1150], fs:1.5 },
     sun:[1300, 470], rim:'255,165,95', haze:'255,150,80', hazeA:0.07, ffilter:'brightness(.8) saturate(.95)', vig:0.66,
     water:[{ x0:0, x1:1600, y0:600, y1:900, amp:1.1 }],
     sprites:[{ x:230, y:0, w:340, h:300, px:400, py:0, rot:0.012, spd:0.016, ph:0 },
@@ -3014,14 +3014,14 @@ function sprAllReady() { if (_sprAll) return true; if (!sprLoaded) return false;
 let sprLoaded = false;
 function loadSprites() { if (sprLoaded) return; sprLoaded = true; for (const [im, src] of SPR_SRC) im.src = src; if (typeof loadStages === 'function') loadStages(); }
 for (const key of ['musashi', 'kojiro']) for (const a of SPR_ACTS) {
-  const im = new Image(); im.decoding = 'async'; im._src = (SPRK[key] || SPRK_R[key]) ? `sprites5/${key}_${a}_R.webp` : `${a === 'idle' ? 'sprites3' : 'sprites2'}/${key}_${a}_R.webp`; SPR_SRC.push([im, im._src]); SPR[`${key}_${a}_R`] = SPR[`${key}_${a}_L`] = im;
-  if (SPRK[key] || SPRK_L[key]) { const iL = new Image(); iL.decoding = 'async'; SPR_SRC.push([iL, `sprites5/${key}_${a}_L.webp`]); iL._own = true; SPR[`${key}_${a}_L`] = iL; }  // 白衣面向左：專用圖（右手持刀），不鏡像
+  const im = new Image(); im.decoding = 'async'; im._src = (SPRK[key] || SPRK_R[key]) ? `${key}_${a}_R.webp` : `${a === 'idle' ? 'sprites3' : 'sprites2'}/${key}_${a}_R.webp`; SPR_SRC.push([im, im._src]); SPR[`${key}_${a}_R`] = SPR[`${key}_${a}_L`] = im;
+  if (SPRK[key] || SPRK_L[key]) { const iL = new Image(); iL.decoding = 'async'; SPR_SRC.push([iL, `${key}_${a}_L.webp`]); iL._own = true; SPR[`${key}_${a}_L`] = iL; }  // 白衣面向左：專用圖（右手持刀），不鏡像
 }
 // 首頁（title）白衣站姿改用單張定裝圖（頭髮已手工去背）
-{ const im = new Image(); im.decoding = 'async'; im.src = 'sprites5/kojiro_still_R.webp'; SPR.kojiro_still = im; }
-{ const im = new Image(); im.decoding = 'async'; im.src = 'sprites5/kojiro_still_L.webp'; im._own = true; SPR.kojiro_still_L = im; }
-{ const im = new Image(); im.decoding = 'async'; im.src = 'sprites5/musashi_still_R.webp'; SPR.musashi_still = im; }
-{ const im = new Image(); im.decoding = 'async'; im.src = 'sprites5/musashi_still_L.webp'; im._own = true; SPR.musashi_still_L = im; }
+{ const im = new Image(); im.decoding = 'async'; im.src = 'kojiro_still_R.webp'; SPR.kojiro_still = im; }
+{ const im = new Image(); im.decoding = 'async'; im.src = 'kojiro_still_L.webp'; im._own = true; SPR.kojiro_still_L = im; }
+{ const im = new Image(); im.decoding = 'async'; im.src = 'musashi_still_R.webp'; SPR.musashi_still = im; }
+{ const im = new Image(); im.decoding = 'async'; im.src = 'musashi_still_L.webp'; im._own = true; SPR.musashi_still_L = im; }
 const imOK = im => im && im.complete && im.naturalWidth > 0;
 const sprOK = f => (imOK(SPR[`${f.key}_idle_R`]) && imOK(SPR[`${f.key}_idle_L`])) || (game.phase === 'title' && imOK(SPR[`${f.key}_still`]));
 const SPR_H = 172;                                   // 角色身高（遊戲單位）
@@ -3475,8 +3475,8 @@ let castPre = false;
 function preloadCast() {
   if (castPre) return; castPre = true;
   const mob = matchMedia('(max-width:600px) and (orientation:portrait)').matches;
-  const list = mob ? ['ui/fusuma.webp', 'ui/fusuma_side.webp', 'ui/tatami_room.svg']
-                   : ['ui/byobu2_L.webp', 'ui/byobu2_M.webp', 'ui/byobu2_R.webp', 'ui/byobu2_panel.webp', 'ui/tatami.svg'];
+  const list = mob ? ['fusuma.webp', 'fusuma_side.webp', 'tatami_room.svg']
+                   : ['byobu2_L.webp', 'byobu2_M.webp', 'byobu2_R.webp', 'byobu2_panel.webp', 'tatami.svg'];
   for (const src of list) { const im = new Image(); im.decoding = 'async'; im.src = src; CAST_KEEP.push(im); if (im.decode) im.decode().catch(() => {}); }
 }
 ['pointerenter', 'touchstart', 'focus'].forEach(ev => $('btnCast').addEventListener(ev, preloadCast, { passive: true }));
