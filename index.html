@@ -1130,6 +1130,10 @@ html.lang-en .band-list .pr{grid-template-columns:8.6em 1fr}
   html:not(.lang-en) body .cast-grid.byobu .staff2{inline-size:calc(var(--fw) * .62)}
   html:not(.lang-en) body .cast-grid.byobu .cast-list .pr.col2{break-before:column!important}
   html:not(.lang-en) body .cast-grid.byobu .cast-list .pr{break-inside:avoid}
+  /* 長名稱（狂人工作室、群動藝術）直接排在職稱下方：職稱改依字數長度、整欄加長 */
+  html:not(.lang-en) body .cast-grid.byobu .staff2{inline-size:calc(var(--fw) * .7)}
+  html:not(.lang-en) body .cast-grid.byobu .cast-list .pr.long dt{inline-size:auto!important;margin-inline-end:.35em}
+  html.lang-ja body .cast-grid.byobu .cast-list .pr.long dt{inline-size:3.4em!important}
   /* 紅色小標與黑字上緣對齊 */
   html:not(.lang-en) body .cast-grid.byobu .cast-col>.cast-group,html:not(.lang-en) body .cast-grid.byobu .cast-col>.cast-dancers,html:not(.lang-en) body .cast-grid.byobu .cast-col>.cast-list,html:not(.lang-en) body .cast-grid.byobu .cast-col>.cast-role{margin-top:0!important;padding-top:0!important}
 }
@@ -1551,7 +1555,7 @@ html.lang-en #introGate .hint{letter-spacing:.14em;font-family:"Cormorant Garamo
           </section>
           <section class="cast-col cast-staff">
             <p class="cast-role">製作團隊</p>
-            <dl class="cast-list staff-list staff2"><div class="pr"><dt>出品人</dt><dd>曾怡禎</dd></div><div class="pr"><dt>製作人</dt><dd>鄭秀霞</dd></div><div class="pr adv"><dt>顧問</dt><dd>邱芸岐<br>曾柏瑜</dd></div><div class="pr"><dt>監製</dt><dd>朱玉昌</dd></div><div class="pr"><dt>展演統籌</dt><dd>林怡君</dd></div><div class="pr"><dt class="dt5">導演<span class="sl">/</span>編舞</dt><dd>戴啟倫</dd></div><div class="pr"><dt>技術總監</dt><dd>鄭智隆</dd></div><div class="pr g col2"><dt>AI 動畫</dt><dd>劉寅生</dd></div><div class="pr"><dt>服裝設計</dt><dd>狂人工作室<small class="cast-sub">郭孟凡、鍾沐真</small></dd></div><div class="pr"><dt>燈光設計</dt><dd>吳炳翰</dd></div><div class="pr"><dt>燈光音響</dt><dd>群動藝術</dd></div><div class="pr"><dt>行政經理</dt><dd>林巧翎<small class="cast-sub">白蹈場</small></dd></div><div class="pr"><dt>排練助理</dt><dd>黃方宜</dd></div></dl>
+            <dl class="cast-list staff-list staff2"><div class="pr"><dt>出品人</dt><dd>曾怡禎</dd></div><div class="pr"><dt>製作人</dt><dd>鄭秀霞</dd></div><div class="pr adv"><dt>顧問</dt><dd>邱芸岐<br>曾柏瑜</dd></div><div class="pr"><dt>監製</dt><dd>朱玉昌</dd></div><div class="pr"><dt>展演統籌</dt><dd>林怡君</dd></div><div class="pr"><dt class="dt5">導演<span class="sl">/</span>編舞</dt><dd>戴啟倫</dd></div><div class="pr"><dt>技術總監</dt><dd>鄭智隆</dd></div><div class="pr g col2"><dt>AI 動畫</dt><dd>劉寅生</dd></div><div class="pr long"><dt>服裝設計</dt><dd>狂人工作室<small class="cast-sub">郭孟凡、鍾沐真</small></dd></div><div class="pr"><dt>燈光設計</dt><dd>吳炳翰</dd></div><div class="pr long"><dt>燈光音響</dt><dd>群動藝術</dd></div><div class="pr"><dt>行政經理</dt><dd>林巧翎<small class="cast-sub">白蹈場</small></dd></div><div class="pr"><dt>排練助理</dt><dd>黃方宜</dd></div></dl>
           </section>
         </div>
         <button class="btn" id="btnCastBack" type="button">返回</button>
@@ -3475,16 +3479,24 @@ $('btnCast').onclick = () => show('scrCast');
   function fitCast(){
     var g=document.querySelector('.cast-grid.byobu'); if(!g) return;
     var lists=g.querySelectorAll('.cast-list');
-    lists.forEach(function(l){l.style.transform='';});
+    g.querySelectorAll('.cast-list,.cast-dancers').forEach(function(l){l.style.transform='';});
+    g.querySelectorAll('.cast-list dd').forEach(function(d){d.style.removeProperty('font-size');});
     if(!g.offsetParent||!/fusuma/.test(getComputedStyle(g).backgroundImage)) return;
-    var gr=g.getBoundingClientRect(), lim=gr.left+gr.width*0.14;
+    /* 手機直書：樂團、製作團隊的姓名字級統一成和舞團姓名一樣 */
+    var li=g.querySelector('.cast-dancers li');
+    if(li&&li.offsetParent&&/^vertical/.test(getComputedStyle(li).writingMode)){var ref=getComputedStyle(li).fontSize;
+      g.querySelectorAll('.cast-list dd').forEach(function(d){d.style.setProperty('font-size',ref,'important');});}
+    var gr=g.getBoundingClientRect(), lim=gr.left+gr.width*0.14, kmin=1;
+    /* 找出最需要縮小的那一欄，所有名單（含舞團）用同一個比例，姓名大小一致 */
     lists.forEach(function(l){
       if(!l.offsetParent||!/^vertical/.test(getComputedStyle(l).writingMode)) return;
       var r=l.getBoundingClientRect(), minL=Infinity;
       l.querySelectorAll('dt,dd').forEach(function(e){var x=e.getBoundingClientRect().left; if(x<minL) minL=x;});
-      if(minL<lim && r.right>minL){var k=Math.max(.7,(r.right-lim)/(r.right-minL));
-        l.style.transformOrigin='right top'; l.style.transform='scale('+k.toFixed(3)+')';}
+      if(minL<lim && r.right>minL) kmin=Math.min(kmin,Math.max(.7,(r.right-lim)/(r.right-minL)));
     });
+    if(kmin<1) g.querySelectorAll('.cast-list,.cast-dancers').forEach(function(l){
+      if(!l.offsetParent||!/^vertical/.test(getComputedStyle(l).writingMode)) return;
+      l.style.transformOrigin='right top'; l.style.transform='scale('+kmin.toFixed(3)+')';});
   }
   window.__fitCast=fitCast;
   var b=document.getElementById('btnCast');
@@ -3910,7 +3922,7 @@ const JA_TXT = {
     <section class="cast-col"><p class="cast-role">音楽</p><p class="cast-group">富瑜室内楽団</p>
       <dl class="cast-list band-list"><div class="pr lead"><dt>編曲／作曲</dt><dd>吳媛蓉</dd></div><div class="pr g"><dt>ヴァイオリン</dt><dd>王建堂</dd></div><div class="pr"><dt>チェロ</dt><dd><span class="nm">陳南呈<small>台中・高雄公演</small></span><span class="nm">張逸中<small>台北公演</small></span></dd></div><div class="pr g col2"><dt>尺八</dt><dd>劉穎蓉</dd></div><div class="pr"><dt>クラリネット</dt><dd>謝介豪</dd></div><div class="pr"><dt>ファゴット</dt><dd>江紫瑄</dd></div><div class="pr g"><dt>打楽器</dt><dd>生喆安</dd></div><div class="pr"><dt>女声</dt><dd>凌孟汶</dd></div><div class="pr"><dt>ピアノ</dt><dd>王文娟</dd></div></dl></section>
     <section class="cast-col cast-staff"><p class="cast-role">制作</p>
-      <dl class="cast-list staff-list staff2"><div class="pr"><dt>製作総指揮</dt><dd>曾怡禎</dd></div><div class="pr"><dt>プロデューサー</dt><dd>鄭秀霞</dd></div><div class="pr adv"><dt>顧問</dt><dd>邱芸岐<br>曾柏瑜</dd></div><div class="pr"><dt>総合プロデューサー</dt><dd>朱玉昌</dd></div><div class="pr"><dt>公演統括</dt><dd>林怡君</dd></div><div class="pr"><dt>演出・振付</dt><dd>戴啟倫</dd></div><div class="pr"><dt>テクニカルディレクター</dt><dd>鄭智隆</dd></div><div class="pr g col2"><dt>AIアニメーション</dt><dd>劉寅生</dd></div><div class="pr"><dt>衣装デザイン</dt><dd>狂人工作室<small class="cast-sub">郭孟凡、鍾沐真</small></dd></div><div class="pr"><dt>照明デザイン</dt><dd>吳炳翰</dd></div><div class="pr"><dt>照明・音響</dt><dd>群動藝術</dd></div><div class="pr"><dt>制作統括</dt><dd>林巧翎<small class="cast-sub">白蹈場</small></dd></div><div class="pr"><dt>稽古助手</dt><dd>黃方宜</dd></div></dl></section>`,
+      <dl class="cast-list staff-list staff2"><div class="pr"><dt>製作総指揮</dt><dd>曾怡禎</dd></div><div class="pr"><dt>プロデューサー</dt><dd>鄭秀霞</dd></div><div class="pr adv"><dt>顧問</dt><dd>邱芸岐<br>曾柏瑜</dd></div><div class="pr"><dt>総合プロデューサー</dt><dd>朱玉昌</dd></div><div class="pr"><dt>公演統括</dt><dd>林怡君</dd></div><div class="pr"><dt>演出・振付</dt><dd>戴啟倫</dd></div><div class="pr"><dt>テクニカルディレクター</dt><dd>鄭智隆</dd></div><div class="pr g col2"><dt>AIアニメーション</dt><dd>劉寅生</dd></div><div class="pr long"><dt>衣装デザイン</dt><dd>狂人工作室<small class="cast-sub">郭孟凡、鍾沐真</small></dd></div><div class="pr"><dt>照明デザイン</dt><dd>吳炳翰</dd></div><div class="pr long"><dt>照明・音響</dt><dd>群動藝術</dd></div><div class="pr"><dt>制作統括</dt><dd>林巧翎<small class="cast-sub">白蹈場</small></dd></div><div class="pr"><dt>稽古助手</dt><dd>黃方宜</dd></div></dl></section>`,
   '#btnCastBack': '戻る', '#btnBack': '戻る', '#btnBack2': '戻る',
   '#scrSelect .eyebrow': '1P 剣士を選ぶ',
   '#pickMusashi .sc': '二天一流', '#pickMusashi .nm': '宮本武蔵',
