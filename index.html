@@ -1219,6 +1219,12 @@ body.intro-on #scrTitle .hub{opacity:0}
 #introCredit{flex-wrap:nowrap;white-space:nowrap}
 @media (max-width:699px){#introCredit{flex-wrap:wrap;row-gap:.5em;font-size:12px}#introCredit .sp{margin-left:0}#introCredit img.jtea{height:2.2em}}
 html.lang-ja #introCredit,#introCredit.ja{font-family:"Klee One","LXGW WenKai TC",serif}
+/* 立會／後援放在影片下方（不蓋影片），金色進度線在最後一行下方；位置由程式依影片實際位置計算 */
+#introCredit{flex-wrap:wrap!important;white-space:normal!important;row-gap:.35em!important;column-gap:1.1em!important;padding:0 10px!important;background:none!important}
+#introCredit .pn,#introCredit .sp{white-space:nowrap}
+#introCredit img.jtea{height:1.8em!important;max-width:100%;object-fit:contain}
+@media (min-width:700px){#introCredit img.jtea{height:1.7em!important}}
+@media (max-width:699px){#introCredit img.jtea{height:1.8em!important;max-width:60vw}}
 #introCredit.en{letter-spacing:.12em;font-family:"Cormorant Garamond",serif;font-size:clamp(13px,1.4vw,19px)}
 @keyframes creditIn{to{opacity:1;transform:none}}
 /* 11/16 頁首：副標一行；415 年後與場次同一行（場次往右）；遊戲標題「搶先體驗／線上互動遊戲」 */
@@ -1339,7 +1345,7 @@ html.lang-en #introGate .hint{letter-spacing:.14em;font-family:"Cormorant Garamo
     if(hub&&hub.getBoundingClientRect().height){var R=hub.getBoundingClientRect();t=R.top;if(R.width<W*.9){l=R.left;r=W-R.right;}}else if(h)t=h.getBoundingClientRect().bottom;
     t=Math.max(0,Math.round(t));box.style.setProperty('--introTop',t+'px');box.style.left=Math.round(l)+'px';box.style.right=Math.round(r)+'px';
     dim.style.setProperty('--dimTop',(l>0&&h?Math.round(h.getBoundingClientRect().bottom):t)+'px');dim.style.setProperty('--cl',Math.round(l)+'px');dim.style.setProperty('--cr',Math.round(r)+'px');dim.classList.toggle('full',!(l>0));
-    var nw=v.naturalWidth||v.videoWidth,nh=v.naturalHeight||v.videoHeight,bw=W-l-r,bh=H-t-46,ar=(nw&&nh)?nw/nh:414/228,gw=Math.min(bw,bh*ar),gh=gw/ar;
+    var nw=v.naturalWidth||v.videoWidth,nh=v.naturalHeight||v.videoHeight,bw=W-l-r,_cr=document.getElementById('introCredit'),bh=H-t-46-(_cr?_cr.offsetHeight+14:0),ar=(nw&&nh)?nw/nh:414/228,gw=Math.min(bw,bh*ar),gh=gw/ar;
     /* 戰帖大小：原本的 1.5 倍；不超過畫面寬度，也不蓋到頁首 */
     var hb=h?h.getBoundingClientRect().bottom:0, room=H-14-34-hb-8, mobL=W<700, ww=mobL?Math.min(W*2.0,room*880/450):Math.min(W*0.96,1100,room*880/450,(bh+26)*1.02*880/450), sh=ww*450/880;
     /* 書狀上緣不可蓋到標語（日文標語較長、會換兩行）：依實際標語位置限制高度，版面配置不變 */
@@ -1348,7 +1354,7 @@ html.lang-en #introGate .hint{letter-spacing:.14em;font-family:"Cormorant Garamo
         if(avail>100&&sh>avail){sh=avail;ww=sh*880/450;}}}catch(e){}
     box.__mobL=mobL;box.__ww=ww;
     box.style.setProperty('--scrH',Math.max(120,Math.round(sh))+'px');
-    box.style.setProperty('--mw',Math.round(gw)+'px');box.style.setProperty('--mh',Math.round(gh)+'px');v.style.setProperty('--mw',Math.round(gw)+'px');v.style.setProperty('--mh',Math.round(gh)+'px');}
+    box.style.setProperty('--mw',Math.round(gw)+'px');box.style.setProperty('--mh',Math.round(gh)+'px');setTimeout(placeCredit,30);v.style.setProperty('--mw',Math.round(gw)+'px');v.style.setProperty('--mh',Math.round(gh)+'px');}
   box.style.visibility='hidden';
   function placeShow(){place();box.style.visibility='';}
   addEventListener('resize',place);document.addEventListener('DOMContentLoaded',placeShow);
@@ -1394,6 +1400,22 @@ html.lang-en #introGate .hint{letter-spacing:.14em;font-family:"Cormorant Garamo
   function fallbackImg(){if(done||fb)return;fb=true;var im=new Image();im.className='ivm';im.alt='';im.src='intro_m.webp';
     im.style.cssText=v.style.cssText;v.style.display='none';box.insertBefore(im,v);
     if(!T0){DUR=8050;start();}else{clearTimeout(endTimer);endTimer=setTimeout(function(){end(true);},8050);}}
+  /* 立會／後援：緊接在影片畫面下方；金色進度線在它下方。空間不夠時整行等比縮小，不蓋到影片 */
+  function placeCredit(){try{
+    /* 金線在整頁最下方；立會／後援在金線正上方；影片在它們上方，必要時往上移，不被遮住 */
+    var cr=document.getElementById('introCredit'),br=document.getElementById('introBar');if(!cr||!br)return;
+    var B=box.getBoundingClientRect(),vv=[].slice.call(box.querySelectorAll('.ivm')).filter(function(e){return e.offsetParent&&e.style.display!=='none';})[0];
+    cr.style.setProperty('flex-wrap','wrap','important');cr.style.bottom='auto';cr.style.left='0';cr.style.right='0';cr.style.transform='';cr.style.transformOrigin='center bottom';
+    var bottomLimit=Math.min(B.height,innerHeight-B.top)-12-(parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--sab'))||0);
+    var barTop=bottomLimit-2, h=cr.offsetHeight, crTop=barTop-10-h;
+    br.style.bottom='auto';br.style.top=Math.round(barTop)+'px';
+    cr.style.top=Math.round(crTop)+'px';
+    if(!vv)return;vv.style.transform='';var R=vv.getBoundingClientRect(),mh=parseFloat(getComputedStyle(vv).getPropertyValue('--mh'))||R.height;
+    var visTop=(R.top-B.top)+(R.height-mh)/2, visBottom=visTop+mh, over=visBottom-(crTop-6);
+    if(over>0){var sh=Math.min(over,Math.max(0,visTop-2));if(sh>0)vv.style.transform='translateY('+(-sh)+'px)';over-=sh;
+      if(over>0){var k=Math.max(.6,(h-over)/h);cr.style.transform='scale('+k.toFixed(3)+')';cr.style.top=Math.round(barTop-10-h)+'px';}}
+  }catch(e){}}
+  addEventListener('resize',function(){setTimeout(placeCredit,60);});
   var started=false;
   var opened=false;
   function go(){
