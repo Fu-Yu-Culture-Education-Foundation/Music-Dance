@@ -8,8 +8,15 @@
 <meta property="og:title" content="樂舞 — 貓・武藏・小次郎">
 <meta property="og:description" content="重新演繹巖流島傳奇的音樂舞劇｜線上互動遊戲搶先體驗">
 <meta property="og:type" content="website">
-<style>:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#000;color:#000}img{max-width:100%}[hidden]{display:none!important}</style>
-</head>
+<style>:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#000;color:#000}img{max-width:100%}[hidden]{display:none!important}#introCredit .sp.thx{display:inline-flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:.15em .5em;white-space:normal!important}#introCredit .sp.thx .tn{white-space:nowrap}#introCredit .sp.thx .pk{margin-right:.3em}#introCredit .lg{display:inline-flex;align-items:center}#introCredit .br{flex-basis:100%;height:0}#introCredit .sp.thx2{display:inline-flex;align-items:center;gap:.7em;white-space:nowrap}#introCredit .tn2{white-space:nowrap}#introCredit .sp.thx .pk{white-space:nowrap}
+#introCredit .cg{display:flex;flex-direction:column;align-items:center;row-gap:.4em;font-size:.88em;max-width:100%}#introCredit .cg .row{display:flex;justify-content:center;align-items:baseline;column-gap:.9em;white-space:nowrap}#introCredit .cg .row.nm{flex-wrap:wrap;row-gap:.3em;white-space:normal}#introCredit .cg .row.nm .tn{white-space:normal;text-align:center}#introCredit .cg .lgi{display:inline-flex;align-items:center;font-size:1.1364em}#introCredit .cg .row.nm{align-items:center}#introCredit .cg .nb{display:inline-block;white-space:nowrap}#introCredit .cg .row:nth-child(3){margin-top:.5em}#introCredit .cg .row{row-gap:.25em}#introCredit .cg .row.lg{margin-top:.25em;font-size:1.1364em}
+@media (min-width:900px){#scrTitle .tv-wrap .tv-text{transition:opacity .45s ease}body.intro-vid #scrTitle .tv-wrap{opacity:0}}
+@media (min-width:900px){body.intro-vid #introVid .ivm{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 10%,#000 90%,transparent 100%),linear-gradient(180deg,transparent 0,#000 4%,#000 84%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 10%,#000 90%,transparent 100%),linear-gradient(180deg,transparent 0,#000 4%,#000 84%,transparent 100%)}}
+@property --tkh{syntax:'<length>';inherits:true;initial-value:46px}@property --tkf{syntax:'<length>';inherits:true;initial-value:13px}html.lang-en .hub-ticket{--tkh:4.9cqw;--tkf:clamp(9px,1.38cqw,15px)}@media (min-width:900px){html.lang-en .hub-ticket .hub-row .btn.washi{height:max(34px,var(--tkh))!important;font-size:var(--tkf)!important}}
+@media (min-width:900px){html.lang-en .hub-ticket .btn.washi.tp .tp-sess a{font-size:11px!important;padding:1px 5px!important;letter-spacing:0!important}html.lang-en .hub-ticket .btn.washi.tp .tp-sess{gap:4px!important}}
+#scrPause{background:rgba(12,9,6,.85);border-radius:6px;box-shadow:0 0 0 200vmax rgba(8,6,4,.72)}
+</style>
+<link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"></head>
 <body>
 
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -1322,7 +1329,7 @@ html.lang-en #introGate .hint{letter-spacing:.14em;font-family:"Cormorant Garamo
 <div id="introFlash"></div>
 <div id="introVid" aria-label="開場影片">
   <div id="introBar"><i></i></div>
-  <div id="introCredit"><span class="pk">立會</span><span class="pn">財團法人臺北市富瑜文教基金會</span><span class="sp"><span class="pk">後援</span><img class="jtea" src="jtea_logo.webp" alt="公益財團法人日本台灣交流協會"></span></div>
+  <div id="introCredit"><span class="cg"><span class="row"><span class="pk">主辦單位</span></span><span class="row"><span class="tn">財團法人臺北市富瑜文教基金會</span></span><span class="row"><span class="pk">感謝單位</span></span><span class="row nm"><span class="tn"><span class="nb">公益財團法人日本台灣交流協會</span><span class="nb">台北事務所・高雄事務所</span></span><span class="lgi"><img class="jtea" src="jtea_logo.webp" alt="公益財團法人日本台灣交流協會"></span></span></span></div>
 </div>
 <script>
 (function(){
@@ -1339,10 +1346,10 @@ html.lang-en #introGate .hint{letter-spacing:.14em;font-family:"Cormorant Garamo
   if(isVid){v.muted=false;v.playsInline=true;v.autoplay=false;v.preload='metadata';v.poster='intro_poster.jpg';v.disablePictureInPicture=true;v.setAttribute('disableremoteplayback','');v.setAttribute('playsinline','');}else v.alt='';
   v.src=SRC;box.insertBefore(v,box.firstChild);
   try{var q=new URLSearchParams(location.search).get('lang')||localStorage.getItem('lewu_lang')||'';
-    var cr=document.getElementById('introCredit');if(q==='en'){cr.className='en';cr.innerHTML='<span class="pk">Presented by</span><span class="pn">Fu Yu Culture &amp; Education Foundation</span><span class="sp"><span class="pk">Supported by</span><img class="jtea" src="jtea_logo.webp" alt="Japan-Taiwan Exchange Association"></span>';}else if(q==='ja'){cr.className='ja';cr.innerHTML='<span class="pk">立会</span><span class="pn">財団法人台北市富瑜文教基金会</span><span class="sp"><span class="pk">後援</span><img class="jtea" src="jtea_logo.webp" alt="公益財団法人日本台湾交流協会"></span>';}
+    var cr=document.getElementById('introCredit');if(q==='en'){cr.className='en';cr.innerHTML='<span class="cg"><span class="row"><span class="pk">Organized by</span></span><span class="row"><span class="tn">Fu Yu Culture &amp; Education Foundation</span></span><span class="row"><span class="pk">With thanks to</span></span><span class="row nm"><span class="tn"><span class="nb">Japan-Taiwan Exchange Association,</span> <span class="nb">Taipei Office &amp; Kaohsiung Office</span></span><span class="lgi"><img class="jtea" src="jtea_logo.webp" alt="Japan-Taiwan Exchange Association"></span></span></span>';}else if(q==='ja'){cr.className='ja';cr.innerHTML='<span class="cg"><span class="row"><span class="pk">主催</span></span><span class="row"><span class="tn">財団法人台北市富瑜文教基金会</span></span><span class="row"><span class="pk">後援</span></span><span class="row nm"><span class="tn"><span class="nb">公益財団法人日本台湾交流協会</span><span class="nb">台北事務所・高雄事務所</span></span><span class="lgi"><img class="jtea" src="jtea_logo.webp" alt="公益財団法人日本台湾交流協会"></span></span></span>';}
 }catch(e){}
   function place(){var hub=document.querySelector('#scrTitle .hub')||document.querySelector('.hub'),h=document.querySelector('header'),t=0,l=0,r=0,W=innerWidth,H=innerHeight;
-    if(hub&&hub.getBoundingClientRect().height){var R=hub.getBoundingClientRect();t=R.top;if(R.width<W*.9){l=R.left;r=W-R.right;}}else if(h)t=h.getBoundingClientRect().bottom;
+    if(hub&&hub.getBoundingClientRect().height){var R=hub.getBoundingClientRect();t=R.top;if(R.width<W*.9){l=R.left;r=W-R.right;}}else if(h)t=h.getBoundingClientRect().bottom;if(document.body.classList.contains('intro-vid')&&W>=900){t=(h?h.getBoundingClientRect().bottom:0)+18;l=r=Math.round(W*0.15);}
     t=Math.max(0,Math.round(t));box.style.setProperty('--introTop',t+'px');box.style.left=Math.round(l)+'px';box.style.right=Math.round(r)+'px';
     dim.style.setProperty('--dimTop',(l>0&&h?Math.round(h.getBoundingClientRect().bottom):t)+'px');dim.style.setProperty('--cl',Math.round(l)+'px');dim.style.setProperty('--cr',Math.round(r)+'px');dim.classList.toggle('full',!(l>0));
     var nw=v.naturalWidth||v.videoWidth,nh=v.naturalHeight||v.videoHeight,bw=W-l-r,_cr=document.getElementById('introCredit'),bh=H-t-46-(_cr?_cr.offsetHeight+14:0),ar=(nw&&nh)?nw/nh:414/228,gw=Math.min(bw,bh*ar),gh=gw/ar;
@@ -1363,7 +1370,7 @@ html.lang-en #introGate .hint{letter-spacing:.14em;font-family:"Cormorant Garamo
   function end(withFlash){if(done)return;done=true;clearTimeout(endTimer);
     if(withFlash){flash.classList.add('go');setTimeout(fin,140);}else fin();
     setTimeout(function(){box.remove();dim.remove();flash.remove();},1500);}
-  function fin(){document.body.classList.remove('letter-read');box.classList.add('out');dim.classList.add('out');document.body.classList.remove('intro-on');}
+  function fin(){document.body.classList.remove('letter-read');document.body.classList.remove('intro-vid');box.classList.add('out');dim.classList.add('out');document.body.classList.remove('intro-on');}
   function start(){if(T0)return;place();T0=performance.now();
     if(isVid&&v.duration&&isFinite(v.duration)&&!v.paused){
       /* 影片：金線直接跟著影片目前播放的位置走，與影片長度完全同步 */
@@ -1387,7 +1394,7 @@ html.lang-en #introGate .hint{letter-spacing:.14em;font-family:"Cormorant Garamo
   /* 觀眾切換語言時，提示字與立會字樣跟著換 */
   try{new MutationObserver(function(){var L=document.documentElement.classList.contains('lang-en')?'en':document.documentElement.classList.contains('lang-ja')?'ja':'zh';
     var hn=gate.querySelector('.hint');if(hn)hn.textContent=hint[L];
-    var cr=document.getElementById('introCredit');if(cr){cr.className=L==='zh'?'':L;cr.innerHTML=L==='en'?'<span class="pk">Presented by</span><span class="pn">Fu Yu Culture &amp; Education Foundation</span><span class="sp"><span class="pk">Supported by</span><img class="jtea" src="jtea_logo.webp" alt="Japan-Taiwan Exchange Association"></span>':L==='ja'?'<span class="pk">立会</span><span class="pn">財団法人台北市富瑜文教基金会</span><span class="sp"><span class="pk">後援</span><img class="jtea" src="jtea_logo.webp" alt="公益財団法人日本台湾交流協会"></span>':'<span class="pk">立會</span><span class="pn">財團法人臺北市富瑜文教基金會</span><span class="sp"><span class="pk">後援</span><img class="jtea" src="jtea_logo.webp" alt="公益財團法人日本台灣交流協會"></span>';}
+    var cr=document.getElementById('introCredit');if(cr){cr.className=L==='zh'?'':L;cr.innerHTML=L==='en'?'<span class="cg"><span class="row"><span class="pk">Organized by</span></span><span class="row"><span class="tn">Fu Yu Culture &amp; Education Foundation</span></span><span class="row"><span class="pk">With thanks to</span></span><span class="row nm"><span class="tn"><span class="nb">Japan-Taiwan Exchange Association,</span> <span class="nb">Taipei Office &amp; Kaohsiung Office</span></span><span class="lgi"><img class="jtea" src="jtea_logo.webp" alt="Japan-Taiwan Exchange Association"></span></span></span>':L==='ja'?'<span class="cg"><span class="row"><span class="pk">主催</span></span><span class="row"><span class="tn">財団法人台北市富瑜文教基金会</span></span><span class="row"><span class="pk">後援</span></span><span class="row nm"><span class="tn"><span class="nb">公益財団法人日本台湾交流協会</span><span class="nb">台北事務所・高雄事務所</span></span><span class="lgi"><img class="jtea" src="jtea_logo.webp" alt="公益財団法人日本台湾交流協会"></span></span></span>':'<span class="cg"><span class="row"><span class="pk">主辦單位</span></span><span class="row"><span class="tn">財團法人臺北市富瑜文教基金會</span></span><span class="row"><span class="pk">感謝單位</span></span><span class="row nm"><span class="tn"><span class="nb">公益財團法人日本台灣交流協會</span><span class="nb">台北事務所・高雄事務所</span></span><span class="lgi"><img class="jtea" src="jtea_logo.webp" alt="公益財團法人日本台灣交流協會"></span></span></span>';}
   }).observe(document.documentElement,{attributes:true,attributeFilter:['class']});}catch(e){}
   /* 先在背景把展開動畫下載好，點擊時就能立刻展開 */
   var scrBlob=null;try{fetch('letter4_open.webp').then(function(r){return r.ok?r.blob():null;}).then(function(b){scrBlob=b;}).catch(function(){});}catch(e){}
@@ -1449,8 +1456,7 @@ html.lang-en #introGate .hint{letter-spacing:.14em;font-family:"Cormorant Garamo
         wrap.style.transition='transform .5s cubic-bezier(.2,.8,.2,1)';wrap.style.transform='translateY('+dy+'px) scale('+k+')';}
     },1650);
     /* 2. 時間到馬上播放有音樂的影片 */
-    setTimeout(function(){started=true;
-      gate.classList.add('hide');box.classList.remove('gate');document.body.classList.remove('letter-read');box.style.overflow='visible';setTimeout(function(){gate.remove();box.style.overflow='';},600);
+    setTimeout(function(){started=true;if(!box.__mobL&&innerWidth>=900){document.body.classList.add('intro-vid');setTimeout(place,20);setTimeout(place,500);}gate.classList.add('hide');box.classList.remove('gate');document.body.classList.remove('letter-read');box.style.overflow='visible';setTimeout(function(){gate.remove();box.style.overflow='';},600);
       if(!v.paused&&!v.ended&&v.readyState>=2){try{v.currentTime=0;}catch(e){}v.muted=false;v.volume=1;if(window.__lwGain){window.__lwGain.gain.value=1;try{window.__lwAC.resume();}catch(e){}}start();}
       else{useBlob();try{v.currentTime=0;}catch(e){}v.muted=false;v.volume=1;if(window.__lwGain){window.__lwGain.gain.value=1;try{window.__lwAC.resume();}catch(e){}}}
       var pp=v.paused?(v.play&&v.play()):null;
